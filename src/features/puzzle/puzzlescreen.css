@@ -1,0 +1,582 @@
+/* The puzzle screen (the kitchen).
+
+   Phone (under 600px): the question on a note with its listen button and the
+   hint button beside it, then the picture, then the three answers. Short
+   answers (numbers, "Hög 1") lie three in a row with the listen button under
+   the text. Everything for level 1 fits in 375x667, three piles included.
+   Tablet portrait: one column with bigger everything. Landscape and wide
+   screens: question and picture on the left, answers and help on the right.
+   Nothing animates under reduced motion and nothing depends on animation. */
+
+.pscreen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px;
+  grid-template-areas:
+    'note tools'
+    'note hint'
+    'visual visual'
+    'side side'
+    'help help';
+  gap: 6px 10px;
+  align-items: start;
+  color: var(--ink);
+}
+
+.pscreen-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* A little more room for the puzzle on a short phone. */
+.screen-content:has(> .pscreen) {
+  padding-top: 2px;
+  padding-bottom: 8px;
+}
+
+@media (max-height: 720px) {
+  .screen-bar:has(+ .screen-content > .pscreen) {
+    padding-block: 0.3rem;
+  }
+}
+
+/* ---- Top bar ------------------------------------------------------ */
+
+.screen-bar .icon-button.pscreen-back {
+  width: 64px;
+  height: 64px;
+}
+
+/* ---- The question on a paper note --------------------------------- */
+
+.pscreen-note {
+  grid-area: note;
+  align-self: stretch;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 70px;
+  padding: 8px 14px;
+  margin: 8px 4px 4px 0;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 8px 15px 9px 16px / 16px 9px 15px 8px;
+  box-shadow: 5px 5px 0 var(--mustard);
+  transform: rotate(-0.5deg);
+}
+
+/* A strip of tape holding the note up. */
+.pscreen-note::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 56px;
+  height: 18px;
+  margin-left: -28px;
+  background: var(--sky);
+  border: 2px solid var(--ink);
+  border-radius: 3px 5px 3px 4px;
+  transform: rotate(2deg);
+}
+
+.pscreen-question {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 5.4vw, 1.8rem);
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: manual;
+  min-width: 0;
+}
+
+.pscreen-math {
+  font-size: clamp(2rem, 11vw, 3.4rem);
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+.pscreen-tools {
+  grid-area: tools;
+  display: flex;
+  justify-content: center;
+}
+
+/* Phone: the hint is just the torch, 64px, under the listen button. */
+.big-button.pscreen-hint-button {
+  grid-area: hint;
+  justify-self: center;
+  width: 64px;
+  min-width: 64px;
+  height: 64px;
+  min-height: 64px;
+  padding: 0;
+  gap: 0;
+}
+
+.pscreen-hint-button .big-button-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- The picture --------------------------------------------------- */
+
+.pscreen > .pscreen-visual {
+  grid-area: visual;
+  min-width: 0;
+}
+
+.pscreen-hint-visual {
+  margin-top: 8px;
+}
+
+/* Solved: only the answer and the praise are left on a phone. */
+.pscreen[data-solved] > .pscreen-visual {
+  display: none;
+}
+
+/* ---- Answers and help ---------------------------------------------- */
+
+.pscreen-side {
+  grid-area: side;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pscreen-answers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+/* Picture answers: picture and word side by side, so they stay low. */
+.pscreen-answers .puz-answer-main:has(.puz-answer-picture) {
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 14px;
+  padding-block: 10px;
+  text-align: left;
+}
+
+.pscreen-answers .puz-answer-picture {
+  width: 64px;
+  height: 64px;
+}
+
+/* Short answers: three side by side, the listen button below the text. */
+.pscreen-answers[data-cols='3'] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pscreen-answers[data-cols='3'] .puz-answer {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pscreen-answers[data-cols='3'] .puz-answer-main {
+  padding: 8px 4px;
+  font-size: 22px;
+}
+
+.pscreen-answers[data-cols='3'][data-len='digits'] .puz-answer-main {
+  font-size: 30px;
+}
+
+.pscreen-answers[data-cols='3'] .puz-answer-text {
+  overflow-wrap: anywhere;
+}
+
+.pscreen-answers[data-cols='3'] .puz-answer-listen {
+  grid-column: 1;
+  justify-content: center;
+  padding: 0;
+}
+
+@media (max-width: 360px) {
+  .pscreen-answers[data-cols='3'] .puz-answer-main {
+    font-size: 19px;
+  }
+}
+
+/* A calm pause after a wrong answer: the cards fade and get dotted edges,
+   so it does not depend on colour alone. */
+.pscreen-answers[data-paused='true'] .puz-answer[data-state='idle'] {
+  opacity: 0.6;
+  border-style: dotted;
+}
+
+.pscreen-help {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pscreen-help:empty {
+  display: none;
+}
+
+.pscreen-again,
+.pscreen-hint,
+.pscreen-done {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 10px 12px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 9px 15px 10px 16px / 15px 10px 16px 9px;
+}
+
+.pscreen-again {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 4px 4px 0 var(--sky);
+}
+
+.pscreen-hint {
+  grid-area: help;
+  background: #fdf0c8;
+  box-shadow: 4px 4px 0 var(--mustard);
+}
+
+.pscreen-done {
+  display: grid;
+  gap: 8px;
+  box-shadow: 5px 5px 0 var(--pine);
+}
+
+.pscreen-again-text:focus,
+.pscreen-hint:focus {
+  outline: 4px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.pscreen-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pscreen-line-text {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+.pscreen-line-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+
+.pscreen-late .pscreen-line-text {
+  font-weight: 400;
+}
+
+/* The strawberry has a box of its own beside the text. It is clipped to that
+   box, so it can never be over the text, not even on its first frame. */
+.pscreen-berry {
+  flex: none;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pscreen-berry > * {
+    animation: pscreen-drop 0.7s ease-out both;
+  }
+}
+
+/* Starts visible, a little smaller and higher, and settles into place. */
+@keyframes pscreen-drop {
+  from {
+    transform: translateY(-8px) scale(0.8);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+.pscreen-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pscreen-buttons .big-button {
+  flex: 1 1 220px;
+}
+
+/* ---- The monster on the kitchen table ------------------------------ */
+
+/* Behind everything you can tap, and only where there is room. Its feet are
+   just below the table's back edge (--house-floor is the table's height). */
+.pscreen-pet {
+  position: absolute;
+  z-index: 0;
+  display: none;
+  pointer-events: none;
+  width: 150px;
+  left: 50%;
+  margin-left: -75px;
+  bottom: calc(var(--house-floor, 24dvh) * 0.55 - 14px);
+}
+
+.pscreen-pet > * {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1;
+}
+
+.pscreen-pet svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (orientation: portrait) and (min-width: 700px) and (min-height: 900px) {
+  .pscreen-pet {
+    display: block;
+  }
+}
+
+/* ---- No puzzle ------------------------------------------------------ */
+
+.pscreen-empty {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  max-width: 520px;
+  margin: 24px auto 0;
+}
+
+.pscreen-empty > .pscreen-line {
+  padding: 12px 14px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 9px 15px 10px 16px / 15px 10px 16px 9px;
+  box-shadow: 5px 5px 0 var(--mustard);
+}
+
+/* ---- Tablets: bigger, and spread out -------------------------------- */
+
+@media (min-width: 600px) {
+  .pscreen {
+    grid-template-areas:
+      'note tools'
+      'visual visual'
+      'side side'
+      'help help'
+      'hint hint';
+    gap: 16px 14px;
+    padding-top: 6px;
+  }
+
+  .pscreen-note {
+    min-height: 120px;
+    padding: 16px 28px;
+  }
+
+  .pscreen-question {
+    font-size: clamp(1.6rem, 4.4vw, 2.3rem);
+  }
+
+  .pscreen-math {
+    font-size: clamp(2.8rem, 8vw, 4rem);
+  }
+
+  .pscreen-side {
+    gap: 14px;
+  }
+
+  .pscreen-answers {
+    gap: 14px;
+  }
+
+  .pscreen-answers .puz-answer-main {
+    min-height: 120px;
+    font-size: 28px;
+  }
+
+  .pscreen-answers .puz-answer-picture {
+    width: 80px;
+    height: 80px;
+  }
+
+  /* With room, the listen button sits beside the answer again. */
+  .pscreen-answers[data-cols='3'] .puz-answer {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .pscreen-answers[data-cols='3'] .puz-answer-main {
+    font-size: 30px;
+  }
+
+  .pscreen-answers[data-cols='3'][data-len='digits'] .puz-answer-main {
+    font-size: 44px;
+  }
+
+  .pscreen-answers[data-cols='3'] .puz-answer-listen {
+    grid-column: 2;
+    padding: 6px 8px 6px 0;
+  }
+
+  .pscreen-line-text {
+    font-size: 1.3rem;
+  }
+
+  .pscreen-again,
+  .pscreen-hint,
+  .pscreen-done {
+    padding: 14px 18px;
+  }
+
+  /* The hint is a normal button with its own place under the answers. */
+  .big-button.pscreen-hint-button {
+    width: auto;
+    height: auto;
+    min-height: 72px;
+    padding: 0.75rem 1.75rem;
+    gap: 0.75rem;
+    justify-self: center;
+  }
+
+  .pscreen-hint-button .big-button-label {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .pscreen-berry {
+    width: 72px;
+    height: 72px;
+  }
+}
+
+/* Tall tablets: three picture answers side by side. */
+@media (min-width: 700px) and (max-width: 899px) and (orientation: portrait) {
+  .pscreen-answers[data-pics] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pscreen-answers[data-pics] .puz-answer-main:has(.puz-answer-picture) {
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .pscreen-answers[data-pics] .puz-answer-picture {
+    width: 96px;
+    height: 96px;
+  }
+}
+
+/* ---- Landscape and wide screens: two columns ------------------------ */
+
+@media (min-width: 640px) and (orientation: landscape), (min-width: 900px) {
+  .pscreen {
+    grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1.15fr);
+    grid-template-rows: auto auto auto auto 1fr;
+    grid-template-areas:
+      'note tools side'
+      'visual visual side'
+      'hint hint side'
+      'help help side'
+      '. . side';
+    column-gap: 14px;
+  }
+
+  .pscreen-side {
+    margin-left: 10px;
+  }
+
+  .big-button.pscreen-hint-button {
+    justify-self: start;
+  }
+
+  /* The hint opens under the question, so it is seen without scrolling. */
+  .pscreen-question {
+    font-size: 1.9rem;
+  }
+
+  .pscreen-math {
+    font-size: 3.4rem;
+  }
+
+  .pscreen-note {
+    padding: 12px 18px;
+  }
+
+  .pscreen-hint,
+  .pscreen-done {
+    padding: 10px 14px;
+  }
+
+  .pscreen[data-solved] .puz-answer-main {
+    min-height: 84px;
+  }
+
+  .pscreen-line-text {
+    font-size: 1.15rem;
+  }
+
+  /* There is room beside it, so the picture stays while the panel shows. */
+  .pscreen[data-solved] > .pscreen-visual {
+    display: block;
+  }
+
+  /* Stacked answers, the listen button beside each. */
+  .pscreen-answers[data-cols='3'],
+  .pscreen-answers[data-pics] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pscreen-answers[data-cols='3'] .puz-answer-main {
+    font-size: 30px;
+  }
+
+  .pscreen-answers[data-cols='3'][data-len='digits'] .puz-answer-main {
+    font-size: 38px;
+  }
+}
+
+/* The monster is only shown on screens with a lot of height, in the left
+   column on a wide screen. */
+@media (orientation: landscape) and (min-width: 900px) and (min-height: 820px) {
+  .pscreen-pet {
+    display: block;
+    width: 130px;
+    margin-left: -65px;
+    /* Kept simple: a longer calc() crashed the CSS minifier in the build. */
+    left: calc(50% - min(25%, 240px) + 8px);
+  }
+}

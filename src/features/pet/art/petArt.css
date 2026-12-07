@@ -1,0 +1,315 @@
+.pet-svg {
+  display: block;
+  overflow: visible;
+}
+
+/* ---------- Dammis ---------- */
+.dammis-anim {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.dammis-mood-happy .dammis-anim {
+  animation: dammis-bounce 1.4s ease-in-out infinite;
+}
+.dammis-mood-hungry .dammis-anim {
+  animation: dammis-sway 3s ease-in-out infinite;
+}
+.dammis-mood-sleeping .dammis-anim {
+  animation: dammis-breathe 3.6s ease-in-out infinite;
+}
+.dammis-egg-wobble {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: dammis-wobble 1.6s ease-in-out infinite;
+}
+
+/* ---------- Bubblis ---------- */
+.bubblis-anim {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.bubblis-mood-happy .bubblis-anim {
+  animation: bubblis-float 2.6s ease-in-out infinite;
+}
+.bubblis-mood-hungry .bubblis-anim {
+  animation: bubblis-wobble 3s ease-in-out infinite;
+}
+.bubblis-mood-sleeping .bubblis-anim {
+  animation: bubblis-drift 4.8s ease-in-out infinite;
+}
+
+/* ---------- Moppis ---------- */
+.moppis-anim {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.moppis-mood-happy .moppis-anim {
+  animation: moppis-hop 1.6s ease-in-out infinite;
+}
+.moppis-mood-sleeping .moppis-anim {
+  animation: dammis-breathe 4s ease-in-out infinite;
+}
+.moppis-fringe {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+}
+.moppis-mood-happy .moppis-fringe {
+  --rock: 5deg;
+  animation: pet-rock 1.6s ease-in-out infinite;
+}
+.moppis-mood-hungry .moppis-fringe {
+  --rock: 3.5deg;
+  animation: pet-rock 2.6s ease-in-out infinite;
+}
+.moppis-mood-sleeping .moppis-fringe {
+  --rock: 1.5deg;
+  animation: pet-rock 4.2s ease-in-out infinite;
+}
+
+/* ---------- Shared parts ---------- */
+.pet-chew {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.pet-chewing .pet-chew {
+  animation: pet-chew 0.9s ease-in-out 1;
+}
+.pet-z {
+  opacity: 0;
+  font-weight: 800;
+  font-family: system-ui, sans-serif;
+  fill: #5b6bb5;
+  animation: pet-float-z 3s ease-out infinite;
+}
+.pet-z2 {
+  animation-delay: 1.4s;
+}
+.pet-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pet-twinkle 1.8s ease-in-out infinite;
+}
+.pet-sparkle-1 {
+  animation-delay: 0.4s;
+}
+.pet-sparkle-2 {
+  animation-delay: 0.9s;
+}
+.pet-sparkle-3 {
+  animation-delay: 1.3s;
+}
+
+/* ---------- Extra per-stage idle motions (pause while sleeping) ---------- */
+.pet-extra {
+  transform-box: fill-box;
+  --rock: 8deg;
+}
+.pet-antenna-l {
+  transform-origin: 100% 100%;
+  animation: pet-rock 1.5s ease-in-out infinite;
+}
+.pet-antenna-r {
+  transform-origin: 0% 100%;
+  animation: pet-rock 1.5s ease-in-out infinite reverse;
+}
+.pet-arm-l {
+  --rock: 12deg;
+  transform-origin: 70% 15%;
+  animation: pet-rock 1.2s ease-in-out infinite;
+}
+.pet-arm-r {
+  --rock: 12deg;
+  transform-origin: 30% 15%;
+  animation: pet-rock 1.2s ease-in-out infinite reverse;
+}
+.pet-tail-wag {
+  --rock: 10deg;
+  transform-origin: 0% 70%;
+  animation: pet-rock 0.9s ease-in-out infinite;
+}
+.pet-orbit {
+  transform-box: view-box;
+  transform-origin: 100px 104px;
+  animation: pet-spin 16s linear infinite;
+}
+.pet-orbit-ring {
+  animation-duration: 24s;
+  animation-direction: reverse;
+}
+.pet-braid-l {
+  --rock: 6deg;
+  transform-origin: 50% 0%;
+  animation: pet-rock 2s ease-in-out infinite;
+}
+.pet-braid-r {
+  --rock: 6deg;
+  transform-origin: 50% 0%;
+  animation: pet-rock 2s ease-in-out infinite reverse;
+}
+.pet-foot-l {
+  transform-origin: 50% 100%;
+  animation: pet-tap 1.4s ease-in-out infinite;
+}
+.pet-foot-r {
+  transform-origin: 50% 100%;
+  animation: pet-tap 1.4s ease-in-out infinite 0.7s;
+}
+.pet-mood-sleeping .pet-extra {
+  animation: none;
+}
+
+@keyframes dammis-bounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1.02, 0.98);
+  }
+  50% {
+    transform: translateY(-6px) scale(0.98, 1.02);
+  }
+}
+@keyframes dammis-sway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes dammis-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04, 1.06);
+  }
+}
+@keyframes dammis-wobble {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+@keyframes bubblis-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg) scale(1.02, 0.98);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg) scale(0.98, 1.02);
+  }
+}
+@keyframes bubblis-wobble {
+  0%,
+  100% {
+    transform: translateY(-2px) rotate(-3deg) scale(1.03, 0.97);
+  }
+  50% {
+    transform: translateY(-5px) rotate(3deg) scale(0.97, 1.03);
+  }
+}
+@keyframes bubblis-drift {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.03);
+  }
+}
+@keyframes moppis-hop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1.02, 0.97);
+  }
+  50% {
+    transform: translateY(-5px) scale(0.98, 1.02);
+  }
+}
+@keyframes pet-rock {
+  0%,
+  100% {
+    transform: rotate(calc(var(--rock, 8deg) * -1));
+  }
+  50% {
+    transform: rotate(var(--rock, 8deg));
+  }
+}
+@keyframes pet-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pet-tap {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes pet-chew {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  17%,
+  50%,
+  83% {
+    transform: scaleY(0.35);
+  }
+  33%,
+  67% {
+    transform: scaleY(1.25);
+  }
+}
+@keyframes pet-float-z {
+  0% {
+    opacity: 0;
+    transform: translate(0, 6px);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(10px, -22px);
+  }
+}
+@keyframes pet-twinkle {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dammis-anim,
+  .bubblis-anim,
+  .moppis-anim,
+  .moppis-fringe,
+  .pet-extra,
+  .pet-chew,
+  .pet-z,
+  .pet-sparkle,
+  .dammis-egg-wobble {
+    animation: none !important;
+  }
+  .pet-z {
+    opacity: 1;
+  }
+}

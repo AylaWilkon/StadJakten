@@ -1,0 +1,867 @@
+/* The kid screens: hallway, the pet's room, the clothesline and the party
+   stage. Colours come from the Dockhuset palette (index.css). */
+
+/* ---------- Paper notes (bubble, banner, party text) ---------- */
+
+.kid-note {
+  position: relative;
+  margin: 0;
+  padding: 12px 16px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 6px 12px 7px 13px;
+  box-shadow: 5px 5px 0 var(--mustard);
+  font-weight: 700;
+  transform: rotate(-0.7deg);
+}
+
+/* ---------- Hallway ---------- */
+
+.kid-hall {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 16px 12px;
+  margin-top: auto;
+  padding: 8px 0 calc(var(--house-floor) * 0.15);
+}
+
+/* The doors stand on the floor instead of hanging on the wall. With several
+   rows, only the last one can, and it already ends close to the floor. */
+.screen-content:has(> .kid-hall) {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0;
+}
+
+.kid-hall-one-row {
+  padding-bottom: calc(var(--house-floor) - 26px);
+}
+
+.kid-hall .house-door {
+  width: min(100%, var(--hall-door, 160px));
+}
+
+.kid-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.kid-badge-part {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* ---------- The pet's room ---------- */
+
+.kid-room {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.kid-wall {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+}
+
+.kid-wall-note {
+  display: flex;
+  justify-content: center;
+  padding-top: 10px;
+}
+
+.kid-wall-ruler {
+  justify-self: end;
+}
+
+/* A shorter ruler on tablets so the wall leaves room for the floor. */
+@media (min-width: 600px) {
+  .kid-wall-ruler .house-ruler-board {
+    height: clamp(150px, 24vh, 260px);
+  }
+}
+
+@media (max-width: 599px) {
+  .kid-wall {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kid-wall-ruler {
+    justify-self: stretch;
+  }
+  /* A low ruler, less space under the buttons and a bubble close to the
+     head, so the whole room fits on a small phone. */
+  .kid-wall-ruler .house-ruler-board {
+    height: 80px;
+  }
+  .kid-room {
+    margin-bottom: -20px;
+  }
+  .kid-floor-row .kid-thought-row {
+    margin-bottom: -16px;
+  }
+}
+
+/* The narrator's help note: a paper note taped to the wall. It has no tail,
+   because it is not something the monster says. */
+.kid-help {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 28rem;
+  font-size: clamp(1rem, 2.4vw, 1.25rem);
+  line-height: 1.3;
+}
+
+.kid-help p {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+/* Tape on top. */
+.kid-help::before {
+  content: '';
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  width: 56px;
+  height: 18px;
+  margin-left: -28px;
+  background: color-mix(in srgb, var(--rose) 70%, var(--paper));
+  border: 2px solid var(--ink);
+  transform: rotate(3deg);
+}
+
+/* The monster's thought: pictures only, above the pet's head. The tail of the
+   cloud leads down-left, so the bubble sits to the right of the head. It is
+   in the flow, so it never covers the pet, the wall or the top bar. */
+.kid-thought-row {
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 4%;
+}
+
+.kid-thought-row .house-thought {
+  width: var(--thought-w, 120px);
+}
+
+.kid-thought-row .house-thought-content > * {
+  max-width: 48%;
+}
+
+.kid-floor {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 6px;
+}
+
+.kid-floor-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px 8px;
+  max-width: 100%;
+}
+
+.kid-pet-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.kid-pet-tap {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.kid-pet-tap:focus-visible,
+.kid-chest:focus-visible,
+.kid-treat:focus-visible {
+  outline: 4px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 12px;
+  box-shadow: 0 0 0 8px var(--mustard);
+}
+
+.kid-pet-jump {
+  animation: kid-jump 0.6s ease-out;
+}
+
+.kid-pet-wobble {
+  animation: kid-wobble 0.6s ease-in-out;
+}
+
+.kid-hearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.kid-hearts span {
+  position: absolute;
+  top: 10%;
+  animation: kid-rise 1.2s ease-out forwards;
+}
+
+.kid-chest {
+  flex: none;
+  width: 96px;
+  height: 96px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  transform-origin: 50% 100%;
+  animation: kid-chest-wobble 2.6s ease-in-out infinite;
+}
+
+.kid-rug-slot {
+  flex: none;
+  max-width: 100%;
+}
+
+.kid-rug-slot .house-rug {
+  width: 100%;
+}
+
+/* Chest and bowl stand side by side; on a phone they wrap under the rug. */
+.kid-side {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+/* The bowl: the treats are real buttons, at least 64px. */
+.kid-bowl {
+  position: relative;
+  flex: none;
+}
+
+.kid-bowl .house-bowl-treats {
+  width: 92%;
+  /* High enough for the strawberries to show above the bowl's edge. */
+  padding-bottom: 30%;
+}
+
+.kid-treat {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  background: transparent;
+  touch-action: none;
+}
+
+.kid-treat {
+  /* A heaped pile: the hit areas overlap a few pixels, each is still 64px. */
+  margin: -5px;
+}
+
+.kid-treat-drag {
+  z-index: 20;
+}
+
+.kid-treat-snap {
+  transition: transform 0.25s ease;
+}
+
+/* Lift the dragged treat above the bowl's front. */
+.kid-floor:has(.kid-treat-drag) .house-bowl-treats {
+  z-index: 30;
+}
+
+.kid-treat-extra {
+  position: absolute;
+  right: 4%;
+  bottom: 2px;
+  z-index: 3;
+  padding: 2px 8px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  border-radius: 6px 10px 7px 11px;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.kid-flying-treat {
+  position: fixed;
+  z-index: 50;
+  margin: -26px 0 0 -26px;
+  pointer-events: none;
+  animation: kid-fly 0.5s ease-in forwards;
+}
+
+.kid-signposts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 16px;
+}
+
+.big-button.kid-signpost {
+  --btn-color: var(--wood);
+  flex-direction: column;
+  gap: 2px;
+  min-height: 72px;
+  padding: 8px 18px;
+  font-size: 1.1rem;
+}
+
+.kid-signpost .big-button-icon {
+  display: grid;
+}
+
+/* ---------- The clothesline ---------- */
+
+.kid-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 34rem;
+  margin: 8px auto 14px;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.kid-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 28rem;
+  margin: 24px auto;
+  font-size: 1.3rem;
+  text-align: center;
+}
+
+.kid-empty-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kid-empty p {
+  margin: 0;
+}
+
+.kid-float-reward {
+  position: absolute;
+  right: 30px;
+  top: 80px;
+  display: flex;
+  pointer-events: none;
+  animation: kid-rise 1.4s ease-out forwards;
+}
+
+/* The praise note sits in the flow under the line, so it never covers a tag
+   or the buttons. When it scrolls into view, it stops above the bottom bar. */
+.kid-praise-region {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+  scroll-margin-bottom: 130px;
+}
+
+.kid-praise {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 34rem;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  animation: kid-note-in 0.3s ease-out;
+}
+
+.kid-praise-boss {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+}
+
+.kid-praise-lines {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.kid-praise-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kid-praise-line p {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.kid-praise-close {
+  flex: none;
+  --btn-color: var(--rose);
+}
+
+/* On phones the text gets the full width, with the hearts and the close
+   button on a row of their own below it. */
+@media (max-width: 599px) {
+  /* The bottom bar is two rows high here. */
+  .kid-praise-region {
+    scroll-margin-bottom: 196px;
+  }
+  .kid-praise {
+    flex-wrap: wrap;
+  }
+  .kid-praise-lines {
+    flex-basis: 100%;
+  }
+  .kid-praise-boss {
+    order: 1;
+    flex-direction: row;
+    gap: 8px;
+  }
+  .kid-praise-close {
+    order: 2;
+    margin-left: auto;
+  }
+}
+
+.kid-boss-note-hp {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 1.5rem;
+}
+
+.kid-bottom-bar {
+  position: sticky;
+  bottom: 12px;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 12px;
+  padding-top: 12px;
+}
+
+.kid-bottom-bar .big-button {
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  font-size: 1.2rem;
+}
+
+.kid-count-badge {
+  display: inline-block;
+  min-width: 2rem;
+  margin-left: 8px;
+  padding: 0 0.5rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  border-radius: 6px 10px 7px 11px;
+  text-align: center;
+}
+
+/* ---------- The party stage ---------- */
+
+.kid-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--pine);
+  color: var(--ink);
+  animation: kid-fade 0.3s ease-out;
+}
+
+.kid-overlay:focus {
+  outline: none;
+}
+
+.kid-rays {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 160vmax;
+  height: 160vmax;
+  margin: -80vmax 0 0 -80vmax;
+  animation: kid-spin 90s linear infinite;
+  pointer-events: none;
+}
+
+.kid-stage {
+  position: relative;
+  z-index: 60; /* above the confetti, so the text stays readable */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: min(100%, 640px);
+  max-height: 100dvh;
+  padding: 12px 16px calc(5dvh + 8px);
+}
+
+.kid-stage-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  height: 5dvh;
+  background: var(--wood);
+  border-top: 4px solid var(--ink);
+}
+
+.kid-overlay-text {
+  max-width: 30rem;
+  font-size: clamp(1rem, 3.4vw, 1.4rem);
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* A party text with its own listen button beside it. */
+.kid-overlay-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 32rem;
+}
+
+.kid-overlay-row .kid-overlay-text {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.big-button.kid-btn-mustard {
+  --btn-color: var(--mustard);
+  --btn-ink: var(--ink);
+}
+
+.kid-overlay-ok {
+  min-width: 200px;
+  font-size: 1.5rem;
+}
+
+.kid-party-pet {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kid-party-pet > :not(.kid-spot) {
+  position: relative;
+}
+
+/* A round paper sticker behind the monster. */
+.kid-spot {
+  position: absolute;
+  inset: 2%;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  box-shadow: 6px 6px 0 var(--mustard);
+}
+
+.kid-shake {
+  animation: kid-shake 0.45s ease-in-out infinite;
+}
+
+.kid-old-glow {
+  filter: drop-shadow(0 0 14px var(--mustard));
+}
+
+.kid-reveal {
+  animation: kid-reveal 0.7s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.kid-party-jump {
+  animation: kid-jump 0.9s ease-in-out infinite;
+}
+
+.kid-party-bonus {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0 16px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 6px 12px 7px 13px;
+  box-shadow: 4px 4px 0 var(--mustard);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.kid-party-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+}
+
+.kid-chest-open {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.kid-chest-treats {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -26px;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.kid-chest-treats span {
+  display: block;
+  animation: kid-pop-out 0.9s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+
+.kid-victory-boss {
+  display: flex;
+  justify-content: center;
+}
+
+.kid-victory-pets {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.kid-reward {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 30rem;
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+
+.kid-reward-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes kid-rise {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-90px);
+  }
+}
+
+@keyframes kid-fly {
+  to {
+    transform: translate(var(--dx), var(--dy)) scale(0.6);
+  }
+}
+
+@keyframes kid-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes kid-note-in {
+  from {
+    transform: translateY(14px) rotate(-0.7deg);
+  }
+}
+
+@keyframes kid-jump {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  20% {
+    transform: translateY(0) scale(1.12, 0.86);
+  }
+  50% {
+    transform: translateY(-9%) scale(0.94, 1.1);
+  }
+  80% {
+    transform: translateY(0) scale(1.08, 0.92);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes kid-wobble {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-7deg);
+  }
+  75% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes kid-chest-wobble {
+  0%,
+  70%,
+  100% {
+    transform: rotate(0);
+  }
+  76% {
+    transform: rotate(-5deg);
+  }
+  84% {
+    transform: rotate(5deg);
+  }
+  92% {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes kid-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes kid-shake {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+  25% {
+    transform: translateX(-3%) rotate(-3deg);
+  }
+  75% {
+    transform: translateX(3%) rotate(3deg);
+  }
+}
+
+@keyframes kid-reveal {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes kid-pop-out {
+  0% {
+    opacity: 0;
+    transform: translateY(70px) scale(0.2);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-24px) scale(1.15);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kid-rays,
+  .kid-shake,
+  .kid-party-jump,
+  .kid-pet-jump,
+  .kid-pet-wobble,
+  .kid-reveal,
+  .kid-chest,
+  .kid-chest-treats span,
+  .kid-praise,
+  .kid-float-reward,
+  .kid-hearts span,
+  .kid-overlay {
+    animation: none;
+  }
+}
+
+/* ---------- The monster is ready to blow bubbles (attic buttons) ---------- */
+
+.kid-ready {
+  position: relative;
+  box-shadow: 0 0 0 4px rgb(255 214 90 / 0.85);
+}
+
+.kid-ready-badge {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 2rem;
+  padding: 0 0.4rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kid-ready {
+    animation: kid-ready-glow 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes kid-ready-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 3px rgb(255 214 90 / 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 9px rgb(255 214 90 / 0.95);
+  }
+}

@@ -1,0 +1,256 @@
+.boss-svg {
+  display: block;
+  overflow: visible;
+}
+
+/* Every animated element carries .boss-anim. Positioning and mirroring live on
+   outer <g>s, never on the element that is animated. */
+.boss-anim {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+/* ---------- Hit wobble + giggle (all bosses) ---------- */
+.boss-hitwrap {
+  transform-origin: 50% 100%;
+}
+.boss-state-bubbly .boss-hitwrap {
+  animation: boss-giggle 0.4s ease-in-out infinite;
+}
+.boss-hit .boss-hitwrap,
+.boss-hit.boss-state-bubbly .boss-hitwrap {
+  animation: boss-wobble 0.5s ease-in-out 1;
+}
+.boss-pop {
+  animation: boss-pop 0.5s ease-out both;
+}
+.boss-float {
+  animation: boss-float 3.4s ease-in-out infinite;
+}
+.boss-twinkle {
+  animation: boss-twinkle 2.2s ease-in-out infinite;
+}
+.boss-wave {
+  animation: boss-wave 1.1s ease-in-out infinite;
+}
+.boss-wave-r {
+  transform-origin: 0% 100%;
+}
+.boss-wave-l {
+  transform-origin: 100% 100%;
+}
+
+/* ---------- Dammråttekungen: heaving dust ---------- */
+.boss-dust-heap {
+  transform-origin: 50% 100%;
+  animation: boss-heave 3.2s ease-in-out infinite;
+}
+.boss-dust-mote {
+  animation: boss-mote 3.6s ease-in-out infinite;
+}
+
+/* ---------- Smulfursten: swaying tower ---------- */
+.boss-tower {
+  transform-origin: 50% 100%;
+  animation: boss-sway 3.4s ease-in-out infinite;
+}
+.boss-crumb {
+  animation: boss-crumb 2.6s ease-in infinite;
+}
+
+/* ---------- Strumptrollet: flopping ears ---------- */
+.boss-sockbody {
+  transform-origin: 50% 100%;
+  animation: boss-lean 3.8s ease-in-out infinite;
+}
+.boss-ear-l {
+  transform-origin: 100% 100%;
+  animation: boss-flop-l 1.9s ease-in-out infinite;
+}
+.boss-ear-r {
+  transform-origin: 0% 100%;
+  animation: boss-flop-r 2.3s ease-in-out infinite;
+}
+
+/* ---------- Lerklumpen: dripping mud ---------- */
+.boss-mudmound {
+  transform-origin: 50% 100%;
+  animation: boss-glug 2.8s ease-in-out infinite;
+}
+.boss-drip {
+  transform-origin: 50% 0%;
+  animation: boss-drip 2.4s ease-in-out infinite;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes boss-wobble {
+  0% {
+    transform: rotate(0) scale(1, 1);
+  }
+  20% {
+    transform: rotate(-5deg) scale(1.04, 0.94);
+  }
+  45% {
+    transform: rotate(4deg) scale(0.97, 1.05);
+  }
+  70% {
+    transform: rotate(-2.5deg) scale(1.02, 0.98);
+  }
+  100% {
+    transform: rotate(0) scale(1, 1);
+  }
+}
+@keyframes boss-giggle {
+  0%,
+  100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.2deg) translateY(-1px);
+  }
+}
+@keyframes boss-pop {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  35% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(1.25);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+@keyframes boss-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes boss-twinkle {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+@keyframes boss-wave {
+  0%,
+  100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+@keyframes boss-heave {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.025, 1.045);
+  }
+}
+@keyframes boss-mote {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(3px, -7px);
+  }
+}
+@keyframes boss-sway {
+  0%,
+  100% {
+    transform: rotate(-2.4deg);
+  }
+  50% {
+    transform: rotate(2.4deg);
+  }
+}
+@keyframes boss-crumb {
+  0% {
+    transform: translateY(-4px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+}
+@keyframes boss-lean {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+@keyframes boss-flop-l {
+  0%,
+  100% {
+    transform: rotate(-9deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+@keyframes boss-flop-r {
+  0%,
+  100% {
+    transform: rotate(8deg);
+  }
+  50% {
+    transform: rotate(-9deg);
+  }
+}
+@keyframes boss-glug {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.015, 1.045);
+  }
+}
+@keyframes boss-drip {
+  0%,
+  100% {
+    transform: scaleY(0.85);
+  }
+  50% {
+    transform: scaleY(1.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boss-anim,
+  .boss-hitwrap,
+  .boss-state-bubbly .boss-hitwrap,
+  .boss-hit .boss-hitwrap,
+  .boss-hit.boss-state-bubbly .boss-hitwrap {
+    animation: none !important;
+  }
+  .boss-pop {
+    opacity: 0;
+  }
+}

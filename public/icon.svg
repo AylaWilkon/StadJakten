@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#8cc4dd"/>
+  <path d="M0 440 Q130 408 256 430 T512 424 V512 H0Z" fill="#1f6f63"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- chimney -->
+    <path d="M330 168 L330 112 L374 114 L376 190Z" fill="#f2b83b" transform="translate(6 6)"/>
+    <path d="M330 168 L330 112 L374 114 L376 190Z" fill="none" stroke="#2d2440" stroke-width="10"/>
+    <!-- walls -->
+    <path d="M122 232 L392 224 L400 428 L112 438Z" fill="#fffaf0" transform="translate(8 8)"/>
+    <path d="M122 232 L392 224 L400 428 L112 438Z" fill="none" stroke="#2d2440" stroke-width="10"/>
+    <!-- roof -->
+    <path d="M92 244 L252 98 L420 232Z" fill="#d9472f" transform="translate(8 8)"/>
+    <path d="M92 244 L252 98 L420 232Z" fill="none" stroke="#2d2440" stroke-width="10"/>
+    <!-- windows -->
+    <path d="M142 290 H190 V338 H142Z" fill="#f2b83b" transform="translate(5 5)"/>
+    <path d="M142 290 H190 V338 H142Z" fill="none" stroke="#2d2440" stroke-width="8"/>
+    <path d="M322 286 H372 V336 H322Z" fill="#f0a3a0" transform="translate(5 5)"/>
+    <path d="M322 286 H372 V336 H322Z" fill="none" stroke="#2d2440" stroke-width="8"/>
+    <!-- door, ajar, with a monster peeking out -->
+    <path d="M204 434 V346 Q204 298 258 298 Q312 298 312 346 V432Z" fill="#2d2440"/>
+    <ellipse cx="236" cy="360" rx="25" ry="28" fill="#fffaf0" stroke="#2d2440" stroke-width="6"/>
+    <ellipse cx="284" cy="356" rx="28" ry="31" fill="#fffaf0" stroke="#2d2440" stroke-width="6"/>
+    <circle cx="242" cy="366" r="12" fill="#2d2440"/>
+    <circle cx="278" cy="362" r="13" fill="#2d2440"/>
+    <circle cx="246" cy="361" r="4" fill="#fffaf0"/>
+    <circle cx="282" cy="357" r="4.5" fill="#fffaf0"/>
+    <path d="M204 434 V346 Q204 298 258 298 Q312 298 312 346 V432Z" fill="none" stroke="#2d2440" stroke-width="10"/>
+    <path d="M204 430 L170 440 L172 322 L204 346Z" fill="#f2b83b" transform="translate(-4 4)"/>
+    <path d="M204 430 L170 440 L172 322 L204 346Z" fill="none" stroke="#2d2440" stroke-width="8"/>
+    <circle cx="182" cy="392" r="6" fill="#fffaf0" stroke="#2d2440" stroke-width="3"/>
+  </g>
+</svg>

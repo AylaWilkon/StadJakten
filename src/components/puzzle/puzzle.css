@@ -1,0 +1,539 @@
+/* Puzzle visuals. Every visual is one role="img" (.puz) with its parts hidden
+   from assistive tech. Nothing animates, nothing scrolls sideways: sizes come
+   from container-query units (with vw fallbacks) so a 320px phone still fits
+   ten pictures in a row. A picture is never drawn over another one. */
+
+.puz {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  container-type: inline-size;
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+.puz-inner {
+  display: block;
+  max-width: 100%;
+}
+
+.puz-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Pictures --------------------------------------------------- */
+
+.puz-item {
+  position: relative;
+  display: block;
+  width: var(--sz);
+  height: var(--sz);
+}
+
+.puz-item > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.puz-item > .puz-cross {
+  position: absolute;
+  inset: 0;
+}
+
+/* Taken away: faded AND crossed out, so it is not colour alone. */
+.puz-item[data-puz-item='removed'] > svg:not(.puz-cross) {
+  opacity: 0.4;
+  filter: grayscale(1);
+}
+
+/* ---- PictureGroups and TakeAway ---------------------------------- */
+
+/* --max is the biggest a picture may be. A picture shrinks with the width of
+   the visual (never below 28px) so that groups stay together on one row, and
+   on a phone three piles fit above the answers. */
+.puz-groups-row {
+  --max: 72px;
+  --sz: min(var(--max), 12vw);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.puz-groups-row[data-size='mid'] {
+  --max: 60px;
+}
+
+.puz-groups-row[data-size='small'] {
+  --max: 48px;
+}
+
+.puz-groups-row[data-kind='piles'] {
+  --max: 28px;
+}
+
+@container (min-width: 400px) {
+  .puz-groups-row[data-kind='piles'] {
+    --max: 36px;
+  }
+}
+
+@container (min-width: 560px) {
+  .puz-groups-row[data-size='big'] {
+    --max: 96px;
+  }
+
+  .puz-groups-row[data-size='mid'] {
+    --max: 84px;
+  }
+
+  .puz-groups-row[data-size='small'] {
+    --max: 68px;
+  }
+
+  .puz-groups-row[data-kind='piles'] {
+    --max: 52px;
+  }
+}
+
+@supports (width: 1cqw) {
+  /* Side by side: all pictures share what is left of the row. */
+  .puz-groups-row[data-kind='sum'] {
+    --sz: clamp(
+      28px,
+      calc((100cqw - var(--fixed) - 6px) / var(--cols-total)),
+      var(--max)
+    );
+  }
+
+  /* One group, or groups under each other: each ring on its own. */
+  .puz-groups-row[data-kind='one'] .puz-ring,
+  .puz-groups-row[data-stack] .puz-ring {
+    --sz: clamp(
+      24px,
+      calc((100cqw - 44px - (var(--cols) - 1) * 6px) / var(--cols)),
+      var(--max)
+    );
+  }
+}
+
+.puz-groups-row[data-stack] {
+  flex-direction: column;
+  gap: 6px;
+}
+
+.puz-cell {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+}
+
+.puz-op {
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+
+.puz-groups-row[data-stack] .puz-op {
+  align-self: center;
+  width: 100%;
+}
+
+.puz-group-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* A hand-drawn ring: a wobbly outline with the colour sitting off to one
+   side, like the rest of the house. */
+.puz-ring {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 1), var(--sz));
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 14px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 34px 40px 36px 42px / 40px 34px 42px 36px;
+  box-shadow: 5px 5px 0 var(--sky);
+}
+
+.puz-group-label {
+  display: block;
+  max-width: 100%;
+  padding: 2px 12px 3px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: break-word;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 7px 11px 8px 12px;
+}
+
+/* Piles: one compact row each, the name on the left and the pictures on the
+   right (five to a row, or all ten in one row on a wide screen). */
+.puz-groups-row[data-kind='piles'] {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+}
+
+.puz-groups-row[data-kind='piles'] .puz-cell {
+  width: 100%;
+}
+
+.puz-groups-row[data-kind='piles'] .puz-group-wrap {
+  flex-direction: row;
+  width: 100%;
+  gap: 8px;
+}
+
+.puz-groups-row[data-kind='piles'] .puz-group-label {
+  order: -1;
+  flex: none;
+  box-sizing: border-box;
+  min-width: 74px;
+  padding: 3px 6px;
+  font-size: 17px;
+}
+
+.puz-groups-row[data-kind='piles'] .puz-ring {
+  --sz: min(var(--max), 9vw);
+  grid-template-columns: repeat(var(--cols, 1), var(--sz));
+  justify-content: start;
+  gap: 3px;
+  padding: 6px 8px;
+  box-shadow: 4px 4px 0 var(--sky);
+}
+
+@supports (width: 1cqw) {
+  .puz-groups-row[data-kind='piles'] .puz-ring {
+    --sz: clamp(
+      20px,
+      calc((100cqw - 74px - 8px - 27px - 4 * 3px) / 5),
+      var(--max)
+    );
+  }
+}
+
+@container (min-width: 560px) {
+  .puz-groups-row[data-kind='piles'] .puz-ring {
+    grid-template-columns: repeat(var(--n, 1), var(--sz));
+    gap: 4px;
+  }
+
+  .puz-groups-row[data-kind='piles'] .puz-group-label {
+    min-width: 96px;
+    font-size: 20px;
+  }
+}
+
+@supports (width: 1cqw) {
+  @container (min-width: 560px) {
+    .puz-groups-row[data-kind='piles'] .puz-ring {
+      --sz: clamp(
+        24px,
+        calc((100cqw - 96px - 8px - 27px - 9 * 4px) / 10),
+        var(--max)
+      );
+    }
+  }
+}
+
+/* ---- TenFrame ---------------------------------------------------- */
+
+.puz-frames {
+  --cell: min(52px, 11vw);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  padding: 0 5px 5px 0;
+}
+
+@supports (width: 1cqw) {
+  .puz-frames {
+    --cell: min(52px, 15cqw);
+  }
+}
+
+@container (min-width: 560px) {
+  .puz-frames {
+    --cell: min(84px, 11cqw);
+  }
+}
+
+.puz-frame {
+  display: grid;
+  grid-template-columns: repeat(5, var(--cell));
+  gap: 3px;
+  padding: 3px;
+  background: var(--ink);
+  border-radius: 7px 11px 8px 12px;
+  box-shadow: 5px 5px 0 var(--sky);
+}
+
+.puz-cell-box {
+  display: grid;
+  place-items: center;
+  width: var(--cell);
+  height: var(--cell);
+  background: var(--paper);
+}
+
+.puz-cell-box[data-puz-empty] {
+  background: color-mix(in srgb, var(--paper) 80%, var(--wall));
+}
+
+.puz-counter {
+  display: block;
+  width: 84%;
+  height: 84%;
+}
+
+/* ---- NumberLine -------------------------------------------------- */
+
+.puz-numberline svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---- PicturePattern ---------------------------------------------- */
+
+/* --per (set by the component) is how many tiles go on a row: all of them
+   while the tiles can be 40px or more, otherwise even rows. */
+.puz-pattern-row {
+  --max-tile: 72px;
+  --tile: min(var(--max-tile), 12vw);
+  display: grid;
+  grid-template-columns: repeat(var(--per, 1), var(--tile));
+  justify-content: center;
+  gap: 8px;
+  padding: 0 5px 5px 0;
+}
+
+@container (min-width: 560px) {
+  .puz-pattern-row {
+    --max-tile: 96px;
+  }
+}
+
+@supports (width: 1cqw) {
+  .puz-pattern-row {
+    --tile: min(
+      var(--max-tile),
+      calc((100cqw - 9px - (var(--per, 1) - 1) * 8px) / var(--per, 1))
+    );
+  }
+}
+
+.puz-tile {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: var(--tile);
+  height: var(--tile);
+  padding: 3px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 8px 12px 9px 13px;
+  box-shadow: 4px 4px 0 var(--sky);
+}
+
+.puz-tile > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.puz-slot {
+  background: color-mix(in srgb, var(--paper) 55%, transparent);
+  border-style: dashed;
+  box-shadow: none;
+}
+
+/* ---- PictureRows ------------------------------------------------- */
+
+.puz-rows {
+  --per: 5;
+}
+
+.puz-tray {
+  --sz: min(48px, 6vw);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 8px;
+  margin: 0 5px 5px 0;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 10px 16px 11px 17px / 17px 11px 16px 10px;
+  box-shadow: 5px 5px 0 var(--sky);
+}
+
+@supports (width: 1cqw) {
+  .puz-tray {
+    /* tray padding and border, the gap in the middle, and the gaps between */
+    --sz: min(48px, calc((100cqw - 52px - var(--per) * 3px) / var(--per)));
+  }
+}
+
+.puz-row {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+  padding-bottom: 5px;
+  border-bottom: 2px dashed rgba(45, 36, 64, 0.35);
+}
+
+.puz-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+/* Fives: a small gap in the middle of a long row, and between row five and six. */
+.puz-tray[data-wide] .puz-row > .puz-item:nth-child(6) {
+  margin-left: 10px;
+}
+
+.puz-row:nth-child(5):not(:last-child) {
+  margin-bottom: 8px;
+}
+
+/* ---- AnswerCard -------------------------------------------------- */
+
+.puz-answer {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  margin: 0 5px 5px 0;
+  color: var(--ink);
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 10px 16px 11px 17px / 17px 11px 16px 10px;
+  box-shadow: 5px 5px 0 var(--sky);
+}
+
+.puz-answer-main {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 88px;
+  margin: 0;
+  padding: 14px 12px;
+  font-family: var(--font-body);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: inherit;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.puz-answer-main:only-child {
+  grid-column: 1 / -1;
+}
+
+.puz-answer-text {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+
+.puz-answer-picture {
+  flex: none;
+  max-width: 100%;
+}
+
+.puz-answer-listen {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  padding: 6px 8px 6px 0;
+}
+
+@media (hover: hover) {
+  .puz-answer[data-state='idle']:has(.puz-answer-main:enabled:hover) {
+    background: color-mix(in srgb, var(--mustard) 18%, var(--paper));
+  }
+}
+
+.puz-answer:has(.puz-answer-main:enabled:active) {
+  box-shadow: 2px 2px 0 var(--sky);
+  translate: 3px 3px;
+}
+
+.puz-answer-main:focus-visible {
+  outline: 4px solid var(--ink);
+  outline-offset: -9px;
+}
+
+.puz-answer:has(.puz-answer-main:focus-visible) {
+  box-shadow:
+    0 0 0 5px var(--mustard),
+    5px 5px 0 5px var(--sky);
+}
+
+.puz-answer-main:disabled {
+  color: inherit;
+  cursor: default;
+}
+
+/* Wrong: calmly faded and dashed, still readable. No red, no cross. */
+.puz-answer[data-state='wrong'] {
+  color: #5d5470;
+  background: #ece5d3;
+  border-style: dashed;
+  box-shadow: none;
+}
+
+.puz-answer[data-state='wrong'] .puz-answer-picture {
+  opacity: 0.55;
+  filter: grayscale(0.7);
+}
+
+/* Right: mustard with a check stamp. */
+.puz-answer[data-state='right'] {
+  background: var(--mustard);
+  box-shadow: 5px 5px 0 var(--pine);
+}
+
+.puz-stamp {
+  position: absolute;
+  top: -18px;
+  right: -12px;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}

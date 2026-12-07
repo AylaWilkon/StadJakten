@@ -1,0 +1,108 @@
+:root {
+  /* Dockhuset palette (docs/SPELDESIGN.md section 9). */
+  --ink: #2d2440;
+  --wall: #bfe0d8;
+  --paper: #fffaf0;
+  --pine: #1f6f63;
+  --mustard: #f2b83b;
+  --tomato: #d9472f;
+  --sky: #8cc4dd;
+  --rose: #f0a3a0;
+  --wood: #d99a5b;
+
+  /* Names kept from the earlier theme so existing screens keep working. */
+  --primary: var(--pine);
+  --primary-dark: #17524a;
+  --bg: var(--paper);
+  --surface: var(--paper);
+  --text: var(--ink);
+  --muted: #5d5470;
+  --success: #2b7a3d;
+  --danger: #c23b25;
+  --treat: #b83a52;
+  --radius: 1.5rem;
+  --tap-size: 72px;
+  /* Hard, flat offset instead of a soft drop shadow. */
+  --shadow: 3px 4px 0 var(--ink);
+
+  --font-body:
+    'Andika', 'Trebuchet MS', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display:
+    'Grandstander', 'Andika', 'Trebuchet MS', system-ui, sans-serif;
+
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-tap-highlight-color: transparent;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  /* A kiosk app for kids: no accidental text selection or callouts. */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  overscroll-behavior: none;
+}
+
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+button {
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+input,
+select {
+  font: inherit;
+  font-size: 1.2rem;
+  min-height: 56px;
+  padding: 0.5rem 1rem;
+  border: 3px solid var(--ink);
+  border-radius: 14px 18px 15px 19px / 18px 14px 19px 15px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+input:focus-visible,
+select:focus-visible {
+  outline: 4px solid var(--mustard);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

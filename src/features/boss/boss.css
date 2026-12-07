@@ -1,0 +1,569 @@
+/* The attic: the family chases the weekly boss away with soap bubbles. */
+
+/* Tight vertical rhythm so the whole attic fits a phone without scrolling. */
+.screen-content:has(.bossview) {
+  padding: 0 0.75rem 0.75rem;
+}
+
+.bossview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+}
+
+.bossview-stage,
+.bossview-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Wide screens (matches isWideLayout in bossView.ts): boss left, rest right.
+   The right column is a little narrower and everything sits near the top, so
+   it stays clear of the lamp in the corner and the crates at the bottom. */
+@media (min-width: 700px) and (min-aspect-ratio: 23/20) {
+  .bossview {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: start;
+    column-gap: 1.25rem;
+    padding-top: 0.1rem;
+  }
+  .bossview-stage {
+    align-self: start;
+  }
+  .bossview-side {
+    gap: 0.6rem;
+  }
+}
+
+/* ---------- The boss ---------- */
+.bossview-boss {
+  display: grid;
+  place-items: center;
+  min-width: 64px;
+  min-height: 64px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bossview-boss:focus-visible {
+  outline: 4px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 24px;
+}
+
+.bossview-empty {
+  display: grid;
+  place-items: center;
+  opacity: 0.85;
+}
+
+/* ---------- Hearts: a hand-made wooden meter ---------- */
+.bossview-hearts {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: min(100%, 320px);
+  margin: 0 auto;
+  padding: 0.15rem 0.8rem 0.15rem 0.5rem;
+  background: var(--wood);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 18px 24px 20px 26px / 24px 18px 26px 20px;
+  box-shadow: var(--shadow);
+}
+
+.bossview-hearts-count {
+  min-width: 2ch;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+}
+
+.bossview-bar {
+  flex: 1;
+  height: 18px;
+  min-width: 60px;
+  overflow: hidden;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 12px 16px 12px 14px / 14px 12px 16px 12px;
+}
+
+.bossview-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--tomato);
+  transition: width 0.4s ease;
+}
+
+/* ---------- The family: every monster together, blowing bubbles ---------- */
+.bossview-family {
+  /* Where the bubbles drift: up toward the boss (it is above on narrow
+     screens and to the left on wide ones). */
+  --bx: 8px;
+  --by: -80px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0.2rem;
+  width: 100%;
+}
+
+@media (min-width: 700px) and (min-aspect-ratio: 23/20) {
+  .bossview-family {
+    --bx: -150px;
+    --by: -70px;
+  }
+}
+
+.bossview-pet {
+  position: relative;
+  isolation: isolate;
+}
+
+.bossview-bubbles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* A soap bubble: pale fill, thin ink outline and a little highlight. */
+.bossview-bubble {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: rgb(226 244 255 / 0.78);
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+}
+
+.bossview-bubble::after {
+  content: '';
+  position: absolute;
+  top: 18%;
+  left: 20%;
+  width: 28%;
+  height: 28%;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.bossview-bubble:nth-child(1) {
+  left: 58%;
+  bottom: 62%;
+  width: 14px;
+  height: 14px;
+}
+.bossview-bubble:nth-child(2) {
+  left: 70%;
+  bottom: 74%;
+  width: 21px;
+  height: 21px;
+}
+.bossview-bubble:nth-child(3) {
+  left: 80%;
+  bottom: 58%;
+  width: 10px;
+  height: 10px;
+}
+.bossview-bubble:nth-child(4) {
+  left: 62%;
+  bottom: 86%;
+  width: 17px;
+  height: 17px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bossview-bubble {
+    animation: bossview-bubble 4.2s ease-out infinite;
+  }
+  .bossview-bubble:nth-child(2) {
+    animation-delay: -1.1s;
+  }
+  .bossview-bubble:nth-child(3) {
+    animation-delay: -2.2s;
+  }
+  .bossview-bubble:nth-child(4) {
+    animation-delay: -3.1s;
+  }
+  .bossview-pet:nth-child(even) .bossview-bubble:nth-child(1) {
+    animation-delay: -0.6s;
+  }
+  .bossview-pet:nth-child(even) .bossview-bubble:nth-child(2) {
+    animation-delay: -1.8s;
+  }
+  .bossview-pet:nth-child(even) .bossview-bubble:nth-child(3) {
+    animation-delay: -2.9s;
+  }
+  .bossview-pet:nth-child(even) .bossview-bubble:nth-child(4) {
+    animation-delay: -3.7s;
+  }
+}
+
+@keyframes bossview-bubble {
+  0% {
+    transform: translate(0, 0) scale(0.5);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--bx), var(--by)) scale(1.05);
+    opacity: 0;
+  }
+}
+
+/* ---------- Paper notes ---------- */
+.bossview-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: min(100%, 520px);
+  padding-top: 0.25rem;
+}
+
+.bossview-note,
+.bossview-parcel {
+  position: relative;
+  margin: 0;
+  padding: 0.35rem 0.7rem;
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 6px 12px 8px 14px / 12px 6px 14px 8px;
+  box-shadow: var(--shadow);
+}
+
+.bossview-note {
+  background: var(--paper);
+  font-size: 1rem;
+  line-height: 1.3;
+  transform: rotate(-0.5deg);
+}
+
+.bossview-note:nth-child(even) {
+  transform: rotate(0.5deg);
+}
+
+/* A piece of tape holds the note up. */
+.bossview-note::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 40px;
+  height: 12px;
+  margin-left: -20px;
+  background: var(--mustard);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  transform: rotate(-3deg);
+}
+
+.bossview-note-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.bossview-note-row p {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+/* Compact: the listen button (64px) sits beside the text, so the note is
+   hardly taller than the text alone. */
+.bossview-note-row {
+  padding: 0.2rem 0.4rem 0.2rem 0.7rem;
+}
+
+@media (max-width: 699px) {
+  .bossview-note {
+    font-size: 0.95rem;
+    line-height: 1.25;
+  }
+}
+
+/* ---------- Days left: seven paper moons ---------- */
+.bossview-days {
+  display: flex;
+  gap: 0.15rem;
+  padding: 0.15rem 0.4rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 12px 16px 12px 18px / 16px 12px 18px 12px;
+  box-shadow: 2px 3px 0 var(--ink);
+}
+
+.bossview-day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 32px;
+  padding: 1px 0;
+  border-radius: 10px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.bossview-day-passed {
+  opacity: 0.5;
+}
+
+/* Crossed off, so it does not rely on colour alone. */
+.bossview-day-passed::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 11px;
+  height: 3px;
+  background: var(--ink);
+  border-radius: 2px;
+  transform: rotate(-35deg);
+}
+
+.bossview-day-today {
+  background: var(--mustard);
+  border: 3px solid var(--ink);
+  margin: -3px 0;
+  width: 38px;
+}
+
+/* ---------- Family reward parcel ---------- */
+.bossview-parcel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: min(100%, 520px);
+  background: #e8cf9f;
+}
+
+.bossview-parcel > svg {
+  flex: none;
+}
+
+.bossview-parcel-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.bossview-parcel-text p {
+  margin: 0;
+}
+
+.bossview-parcel-heading {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.bossview-parcel-reward {
+  font-size: 1.05rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Navigation ---------- */
+.bossview-nav {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.bossview-navbtn.big-button {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 250px;
+  min-height: 64px;
+  gap: 0.4rem;
+  padding: 0.35rem 0.6rem;
+  font-size: 1rem;
+  line-height: 1.1;
+}
+
+.bossview-chest-icon {
+  transform-origin: 50% 90%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bossview-chest-icon {
+    animation: bossview-chest-wobble 2.6s ease-in-out infinite;
+  }
+}
+
+@keyframes bossview-chest-wobble {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0);
+  }
+  70% {
+    transform: rotate(-7deg);
+  }
+  80% {
+    transform: rotate(6deg);
+  }
+  90% {
+    transform: rotate(-3deg);
+  }
+}
+
+/* Phones: if there is more than fits (a reward, long texts, many children),
+   the buttons stay reachable at the bottom. The strip is part of the flow, so
+   it reserves its own space and never covers content. */
+@media (max-width: 699px) {
+  .screen-content:has(.bossview) {
+    padding-bottom: 0;
+  }
+  .bossview-nav {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    box-sizing: border-box;
+    width: calc(100% + 1.5rem);
+    margin: 0 -0.75rem;
+    padding: 0.4rem 0.75rem calc(0.4rem + env(safe-area-inset-bottom));
+    background: var(--paper);
+    border-top: 3px solid var(--ink);
+  }
+}
+
+/* ---------- Your own monster: tap it to blow a bubble at the boss ---------- */
+.bossview-pet-button {
+  position: relative;
+  display: block;
+  min-width: 64px;
+  min-height: 64px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bossview-pet-button:focus-visible {
+  outline: 4px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 24px;
+}
+
+.bossview-pet-ready {
+  filter: drop-shadow(0 0 8px rgb(255 214 90 / 0.95));
+}
+
+.bossview-charge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 2.4rem;
+  padding: 0 0.45rem 0 0.2rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* One bubble per tap, flying from the monster to the boss. */
+.bossview-shot {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  z-index: 3;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  background: rgb(226 244 255 / 0.85);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bossview-shot {
+    animation: bossview-shot 0.5s ease-in forwards;
+  }
+  .bossview-pet-ready {
+    animation: bossview-ready 1.4s ease-in-out infinite;
+  }
+  .bossview-pet-wiggle {
+    animation: bossview-wiggle 0.5s ease-in-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bossview-shot {
+    opacity: 1;
+    animation: none;
+    transform: translate(var(--fx), var(--fy));
+  }
+}
+
+@keyframes bossview-shot {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--fx), var(--fy)) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes bossview-ready {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes bossview-wiggle {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-6deg);
+  }
+  75% {
+    transform: rotate(6deg);
+  }
+}
