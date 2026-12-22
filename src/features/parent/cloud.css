@@ -1,0 +1,35 @@
+.cloud {
+  text-align: left;
+  overflow-wrap: anywhere;
+  width: 100%;
+  max-width: 34rem;
+  margin: 1rem auto;
+  color: #164e47;
+}
+.cloud fieldset {
+  border: none;
+  padding: 0;
+  min-width: 0;
+}
+.cloud input,
+.cloud button {
+  display: block;
+  width: 100%;
+  font: inherit;
+  padding: 0.65rem;
+  border-radius: 1rem;
+  margin: 0.45rem 0;
+  border: 2px solid #206e61;
+  background: white;
+  color: #174e45;
+  box-sizing: border-box;
+}
+.cloud button {
+  background: #1f6f63;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+.cloud button:disabled {
+  opacity: 0.55;
+}

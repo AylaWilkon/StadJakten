@@ -378,7 +378,7 @@ export function unlockVoice(): void {
  * cache can't answer that, so the audio element can't load the file itself.
  */
 async function loadClip(key: string): Promise<string> {
-  const res = await fetch(`/voice/${key}.mp3`)
+  const res = await fetch(`${import.meta.env.BASE_URL}voice/${key}.mp3`)
   if (!res.ok) throw new Error(`clip ${res.status}`)
   const url = URL.createObjectURL(await res.blob())
   clipUrls.set(key, url)
