@@ -1,3 +1,4 @@
+import { CloudPanel } from '../parent/CloudPanel'
 import { useMemo, useState } from 'react'
 import { BigButton } from '../../components/BigButton'
 import { HouseFront, HouseFrontStage } from '../../components/house'
@@ -84,6 +85,7 @@ function WelcomeStep({ onNext }: { onNext: () => void }) {
       >
         <House step={1} />
       </HouseFrontStage>
+      <CloudPanel welcome />
     </div>
   )
 }

@@ -4,7 +4,9 @@ import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
+const base = process.env.PAGES_BASE || '/'
 export default defineConfig({
+  base,
   plugins: [
     react(),
     VitePWA({
@@ -24,30 +26,30 @@ export default defineConfig({
         theme_color: '#1f6f63',
         background_color: '#fffaf0',
         display: 'standalone',
-        start_url: '/',
-        scope: '/',
-        id: '/',
+        start_url: base,
+        scope: base,
+        id: base,
         icons: [
           {
-            src: '/icon.svg',
+            src: base + 'icon.svg',
             sizes: 'any',
             type: 'image/svg+xml',
             purpose: 'any',
           },
           {
-            src: '/icon-192.png',
+            src: base + 'icon-192.png',
             sizes: '192x192',
             type: 'image/png',
             purpose: 'any',
           },
           {
-            src: '/icon-512.png',
+            src: base + 'icon-512.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'any',
           },
           {
-            src: '/icon-512.png',
+            src: base + 'icon-512.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'maskable',

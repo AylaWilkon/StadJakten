@@ -8,7 +8,7 @@ på svenska, gjord för barn som ännu inte kan läsa.
 
 - React 19 + TypeScript + Vite
 - PWA (vite-plugin-pwa): installerbar och fungerar offline
-- Zustand med versionerad lokal lagring (localStorage), ingen server
+- Zustand med lokal lagring och valfri synkronisering via Supabase
 - Vitest + Testing Library, oxlint, Prettier
 - Berättarröst inspelad med ElevenLabs (se [tools/voice/README.md](tools/voice/README.md))
 
@@ -26,6 +26,8 @@ npm run preview # kör produktionsbygget lokalt
 ```
 
 ## Publicera
+
+Se [STEG-9.md](STEG-9.md) för GitHub Pages och familjekontot.
 
 `npm run build` ger en statisk sida i `dist/`. Den kan läggas på vilken statisk värd som helst
 som serverar från domänens rot, till exempel Cloudflare Pages, Netlify eller Vercel

@@ -1,3 +1,5 @@
+import { forgetBaseline } from '../../lib/cloud'
+import { CloudPanel } from './CloudPanel'
 import { useEffect, useState } from 'react'
 import { BigButton } from '../../components/BigButton'
 import { Icon } from '../../components/icons'
@@ -166,6 +168,7 @@ export function SettingsTab() {
 
   return (
     <div>
+      <CloudPanel />
       <InstallSection />
 
       <div className="parent-card">
@@ -221,12 +224,13 @@ export function SettingsTab() {
         {confirmReset ? (
           <>
             <p className="parent-warning">
-              All data raderas: barn, monster och uppdrag.
+              All data raderas lokalt: barn, monster och uppdrag. Molnkopian finns kvar.
             </p>
             <div className="parent-row">
               <BigButton
                 variant="danger"
                 onClick={() => {
+                  forgetBaseline()
                   resetAll()
                   useNav.getState().home()
                 }}
